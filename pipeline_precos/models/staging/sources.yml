@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Dados brutos de preços de combustíveis provenientes da ANP."
+    schema: raw
+    tables:
+      - name: combustiveis
+        description: "Dados brutos de preços coletados nos postos."

@@ -1,0 +1,16 @@
+# Ambiente virtual
+.venv/
+
+# Variáveis de ambiente e credenciais
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# dbt - arquivos gerados automaticamente
+pipeline_precos/target/
+pipeline_precos/logs/
+
+# Dados brutos
+data/
