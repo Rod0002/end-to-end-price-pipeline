@@ -26,11 +26,26 @@ jobs:
 
     - name: Lint Python code (Ingestion)
       run: |
-        # Verifica se há erros graves de sintaxe nos scripts Python da pasta ingestion
         flake8 ingestion/ --count --select=E9,F63,F7,F82 --show-source --statistics
 
     - name: Validate dbt project structure
       run: |
+        # 1. Cria a pasta oculta que o dbt exige
+        mkdir -p ~/.dbt
+        
+        # 2. Cria um profile falso só para a validação sintática passar
+        echo "pipeline_precos:
+          target: dev
+          outputs:
+            dev:
+              type: postgres
+              host: localhost
+              user: dummy
+              password: dummy
+              port: 5432
+              dbname: dummy
+              schema: public" > ~/.dbt/profiles.yml
+              
+        # 3. Roda a validação
         cd pipeline_precos
-        # dbt parse apenas valida se os arquivos .sql e .yml estão com a sintaxe correta sem precisar de um banco de dados ativo
         dbt parse
