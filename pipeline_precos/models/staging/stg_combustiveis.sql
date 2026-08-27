@@ -1,19 +1,23 @@
 select
-    regiao_sigla,
-    estado_sigla,
-    municipio,
-    revenda,
+    trim(regiao_sigla) as regiao_sigla,
+    trim(estado_sigla) as estado_sigla,
+    trim(municipio) as municipio,
+    trim(revenda) as revenda,
     cnpj_revenda,
-    nome_rua,
+    trim(nome_rua) as nome_rua,
     numero_rua,
     complemento,
-    bairro,
+    trim(bairro) as bairro,
     cep,
-    produto,
-    data_coleta,
-    valor_venda,
+    trim(produto) as produto,
+
+    to_date(data_coleta, 'DD/MM/YYYY') as data_coleta,
+
+    cast(replace(valor_venda, ',', '.') as numeric) as valor_venda,
+
     valor_compra,
-    unidade_medida,
-    bandeira
+
+    trim(unidade_medida) as unidade_medida,
+    trim(bandeira) as bandeira
 
 from {{ source('raw', 'combustiveis') }}

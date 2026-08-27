@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_combustiveis
+    description: "Dados de preços de combustíveis limpos e padronizados a partir da camada raw."
+
+    columns:
+      - name: regiao_sigla
+        description: "Sigla da região brasileira."
+        tests:
+          - not_null
+
+      - name: estado_sigla
+        description: "Sigla do estado onde o preço foi coletado."
+        tests:
+          - not_null
+
+      - name: municipio
+        description: "Município onde o preço foi coletado."
+        tests:
+          - not_null
+
+      - name: produto
+        description: "Tipo de combustível."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "GASOLINA"
+                  - "ETANOL"
+                  - "GASOLINA ADITIVADA"
+                  - "DIESEL S10"
+                  - "DIESEL"
+                  - "GNV"
+
+      - name: data_coleta
+        description: "Data em que o preço foi coletado."
+        tests:
+          - not_null
+
+      - name: valor_venda
+        description: "Preço de venda do combustível."
+        tests:
+          - not_null
